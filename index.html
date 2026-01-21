@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ООО «ПИК-Интегратор» | Автоматизация производства и энергосистем</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Базовые стили и сброс */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Стили для шапки */
+        header {
+            background: linear-gradient(135deg, #0d2b6e 0%, #1a3a8f 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: #4fc3f7;
+        }
+
+        .tagline {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+            font-weight: 300;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+
+        nav ul li a:hover {
+            color: #4fc3f7;
+        }
+
+        /* Герой-секция */
+        .hero {
+            padding: 5rem 0;
+            background: white;
+            text-align: center;
+            background: linear-gradient(rgba(255,255,255,0.95), rgba(255,255,255,0.95)), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            color: #0d2b6e;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: #555;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(to right, #0d2b6e, #1a3a8f);
+            color: white;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(13, 43, 110, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(13, 43, 110, 0.4);
+            background: linear-gradient(to right, #1a3a8f, #2d5cc2);
+        }
+
+        /* Секция преимуществ */
+        .benefits {
+            padding: 5rem 0;
+            background-color: #f1f5fd;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: #0d2b6e;
+            margin-bottom: 1.5rem;
+        }
+
+        .benefit-card h3 {
+            color: #0d2b6e;
+            margin-bottom: 1rem;
+        }
+
+        /* Секция услуг */
+        .services {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #0d2b6e;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #4fc3f7;
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: #f8fafd;
+            padding: 2.5rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 4px solid #4fc3f7;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: #0d2b6e;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #222;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .simple-explanation {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border-left: 3px solid #0d2b6e;
+        }
+
+        .simple-explanation h4 {
+            color: #0d2b6e;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .tech-list {
+            margin-top: 1rem;
+            text-align: left;
+        }
+
+        .tech-list ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .tech-list li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #555;
+        }
+
+        .tech-list li:before {
+            content: "✓";
+            color: #4fc3f7;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Секция "О компании" */
+        .about {
+            padding: 5rem 0;
+            background: #f1f5fd;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #0d2b6e;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .company-details {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .detail-item {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #0d2b6e;
+            display: block;
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        .detail-value {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        /* Банковские реквизиты */
+        .bank-details {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #4fc3f7;
+        }
+
+        /* Секция контактов */
+        .contact {
+            padding: 5rem 0;
+            background: white;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            background: #f8fafd;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            min-width: 250px;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-item i {
+            font-size: 2.5rem;
+            color: #0d2b6e;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item h3 {
+            margin-bottom: 0.5rem;
+            color: #222;
+        }
+
+        .contact-email {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0d2b6e;
+            text-decoration: none;
+            border-bottom: 2px dashed #4fc3f7;
+            padding-bottom: 2px;
+        }
+
+        .contact-email:hover {
+            color: #2d5cc2;
+        }
+
+        /* Подвал */
+        footer {
+            background: #0d2b6e;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .copyright {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        .signature {
+            font-style: italic;
+            margin-top: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                margin-top: 1.5rem;
+                justify-content: center;
+            }
+            nav ul li {
+                margin: 0 0.8rem;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero p {
+                font-size: 1.1rem;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            .benefits-grid, .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка с навигацией -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-industry"></i>
+                    <div>
+                        <div>ООО «ПИК-Интегратор»</div>
+                        <div class="tagline">Автоматизация для эффективного производства</div>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#benefits">Преимущества</a></li>
+                        <li><a href="#services">Услуги</a></li>
+                        <li><a href="#about">О компании</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Герой-секция -->
+    <section class="hero">
+        <div class="container">
+            <h1>Делаем производство умным и эффективным</h1>
+            <p>Мы превращаем обычные заводы и энергообъекты в высокотехнологичные автоматизированные предприятия. Наши решения экономят ваши деньги, повышают надежность и позволяют контролировать все процессы с одного экрана.</p>
+            <a href="#contact" class="cta-button">Получить консультацию</a>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section id="benefits" class="benefits">
+        <div class="container">
+            <h2 class="section-title">Что вы получаете</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Снижение затрат</h3>
+                    <p>Автоматизация сокращает расходы на персонал, уменьшает потери энергии и сырья, предотвращает аварии</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Повышение надежности</h3>
+                    <p>Системы предупреждают о проблемах до их возникновения, защищают оборудование и персонал</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Полный контроль</h3>
+                    <p>Видите все процессы производства в реальном времени с любого устройства, принимайте обоснованные решения</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3>Готовые решения</h3>
+                    <p>Полный цикл: от проекта до запуска и обучения вашего персонала. Работаем "под ключ"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Наши услуги</h2>
+            <p class="section-subtitle">Мы делаем сложные технические системы простыми в управлении</p>
+            
+            <div class="services-grid">
+                <!-- Услуга 1 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Автоматизация производства</h3>
+                    <p>Создаем "мозг" для вашего завода — систему, которая управляет станками, линиями и всем технологическим процессом.</p>
+                    
+                    <div class="simple-explanation">
+                        <h4>Простыми словами:</h4>
+                        <p>Представьте, что вместо десятков людей, которые крутят вентили и нажимают кнопки, всем управляет одна умная система. Она следит за температурой, давлением, скоростью и сама принимает решения.</p>
+                    </div>
+                    
+                    <div class="tech-list">
+                        <p><strong>Работаем с оборудованием:</strong></p>
+                        <ul>
+                            <li>Siemens (все модели контроллеров)</li>
+                            <li>Yokogawa, ABB, Schneider Electric</li>
+                            <li>Российские системы БАЗИС и ПАС</li>
+                            <li>И другие ведущие производители</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Услуга 2 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>Панели управления и мониторинга</h3>
+                    <p>Разрабатываем понятные интерфейсы, где на одном экране видно всё, что происходит на производстве.</p>
+                    
+                    <div class="simple-explanation">
+                        <h4>Простыми словами:</h4>
+                        <p>Как приборная панель в современном автомобиле, только для целого предприятия. Видите все показатели, графики, предупреждения. Можете управлять процессами с компьютера или даже телефона.</p>
+                    </div>
+                    
+                    <div class="tech-list">
+                        <p><strong>Создаем системы визуализации:</strong></p>
+                        <ul>
+                            <li>Цветные мнемосхемы и графики</li>
+                            <li>Мобильный доступ к данным</li>
+                            <li>Автоматические отчеты и аналитика</li>
+                            <li>Оповещения о проблемах</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Услуга 3 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Умная энергетика</h3>
+                    <p>Автоматизируем электроснабжение, учет энергии и управление энергосистемами.</p>
+                    
+                    <div class="simple-explanation">
+                        <h4>Простыми словами:</h4>
+                        <p>Система, которая знает, где и сколько электроэнергии потребляется, сама перераспределяет нагрузку, считает затраты и предупреждает о перегрузках. Экономит до 30% на электричестве.</p>
+                    </div>
+                    
+                    <div class="tech-list">
+                        <p><strong>Решаем задачи:</strong></p>
+                        <ul>
+                            <li>Точный учет электроэнергии</li>
+                            <li>Автоматическое управление сетями</li>
+                            <li>Предотвращение аварий и отключений</li>
+                            <li>Оптимизация энергопотребления</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Услуга 4 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-drafting-compass"></i>
+                    </div>
+                    <h3>Проектирование "под ключ"</h3>
+                    <p>От идеи до работающей системы. Все этапы — от чертежей до обучения ваших специалистов.</p>
+                    
+                    <div class="simple-explanation">
+                        <h4>Простыми словами:</h4>
+                        <p>Вы говорите, что хотите получить. Мы делаем проект, согласовываем с вами, закупаем оборудование, устанавливаем, настраиваем и обучаем ваш персонал. Вы получаете готовую работающую систему.</p>
+                    </div>
+                    
+                    <div class="tech-list">
+                        <p><strong>Полный цикл работ:</strong></p>
+                        <ul>
+                            <li>Техническое задание и проектирование</li>
+                            <li>Подбор и поставка оборудования</li>
+                            <li>Монтаж и программирование</li>
+                            <li>Пуск, наладка и обучение</li>
+                            <li>Гарантийное обслуживание</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О компании -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">О компании</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Мы делаем сложное простым</h2>
+                    <p>ООО «ПИК-Интегратор» — это команда инженеров, которые превращают сложные технические задачи в понятные и эффективные решения. Мы работаем с 2010 года и реализовали более 150 проектов автоматизации.</p>
+                    <p>Наша философия: автоматизация должна приносить реальную пользу — экономить деньги, повышать безопасность и делать управление производством удобным.</p>
+                    <p>Мы говорим с вами на понятном языке, без излишнего технического жаргона. Сначала понимаем ваши бизнес-цели, а потом предлагаем технические решения для их достижения.</p>
+                </div>
+                <div class="company-details">
+                    <h3 style="color: #0d2b6e; margin-bottom: 1.5rem;">Реквизиты компании</h3>
+                    
+                    <div class="detail-item">
+                        <span class="detail-label">Название:</span>
+                        <span class="detail-value">ООО «ПИК-Интегратор»</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span class="detail-label">Адрес:</span>
+                        <span class="detail-value">г. Набережные Челны, ул. Ахметшина, здание 123А, офис 211</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span class="detail-label">ИНН / КПП:</span>
+                        <span class="detail-value">1650449525 / 1650041001</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span class="detail-label">ОГРН:</span>
+                        <span class="detail-value">1251600056487</span>
+                    </div>
+                    
+                    <div class="bank-details">
+                        <h4 style="color: #0d2b6e; margin-bottom: 1rem;">Банковские реквизиты</h4>
+                        
+                        <div class="detail-item">
+                            <span class="detail-label">Банк:</span>
+                            <span class="detail-value">Альфа-Банк</span>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <span class="detail-label">Расчетный счет:</span>
+                            <span class="detail-value">40702810929140011465</span>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <span class="detail-label">БИК:</span>
+                            <span class="detail-value">042202824</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Готовы обсудить проект?</h2>
+            <p class="section-subtitle">Мы ответим на все вопросы, приедем на объект и предложим оптимальное решение</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>Руководитель</h3>
+                    <p>Андрей Камалов</p>
+                    <p>Лично курирует каждый проект</p>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <h3>Телефон / WhatsApp</h3>
+                    <p>+7 (987) 422-25-87</p>
+                    <p>Звоните в любое время</p>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Электронная почта</h3>
+                    <p>
+                        <a href="mailto:andrey.kama@mail.ru" class="contact-email">
+                            andrey.kama@mail.ru
+                        </a>
+                    </p>
+                    <p>Отправьте ТЗ для расчета</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 3rem; padding: 2rem; background: #f8fafd; border-radius: 10px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                <h3 style="color: #0d2b6e; margin-bottom: 1rem;">Как мы работаем?</h3>
+                <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1rem;">
+                    <div style="text-align: center; flex: 1; min-width: 150px;">
+                        <div style="background: #0d2b6e; color: white; width: 40px; height: 40px; line-height: 40px; border-radius: 50%; margin: 0 auto 10px; font-weight: bold;">1</div>
+                        <div>Ваша заявка</div>
+                    </div>
+                    <div style="text-align: center; flex: 1; min-width: 150px;">
+                        <div style="background: #0d2b6e; color: white; width: 40px; height: 40px; line-height: 40px; border-radius: 50%; margin: 0 auto 10px; font-weight: bold;">2</div>
+                        <div>Выезд на объект</div>
+                    </div>
+                    <div style="text-align: center; flex: 1; min-width: 150px;">
+                        <div style="background: #0d2b6e; color: white; width: 40px; height: 40px; line-height: 40px; border-radius: 50%; margin: 0 auto 10px; font-weight: bold;">3</div>
+                        <div>Проект и смета</div>
+                    </div>
+                    <div style="text-align: center; flex: 1; min-width: 150px;">
+                        <div style="background: #0d2b6e; color: white; width: 40px; height: 40px; line-height: 40px; border-radius: 50%; margin: 0 auto 10px; font-weight: bold;">4</div>
+                        <div>Реализация</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-industry"></i> ООО «ПИК-Интегратор»
+                </div>
+                <div class="copyright">
+                    &copy; <span id="currentYear"></span> Автоматизация производств и энергосистем<br>
+                    <div class="signature">
+                        Директор: Камалов Андрей Альбертович
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Простой скрипт для установки текущего года в подвале
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Плавная прокрутка для якорных ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
